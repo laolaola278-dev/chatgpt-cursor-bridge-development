@@ -1,0 +1,24 @@
+# ---- Dependencies & caches ----
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# ---- Local bridge runtime data（含审计日志与本地会话，绝不入库）----
+workspace/
+logs/
+*.log
+
+# ---- Build stage & release binaries（ZIP 为可复现产物，不入库；MANIFEST.json 留存审计）----
+release/.stage/
+release/*.zip
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Temp ----
+*.tmp

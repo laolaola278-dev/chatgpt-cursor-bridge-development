@@ -1,0 +1,29 @@
+name: validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r local-bridge/requirements.txt
+      - run: python -m compileall -q local-bridge/app local-bridge/tests
+      - run: cd local-bridge && pytest -q
+      - run: cd local-bridge && pytest -q tests/test_phase36.py
+      - run: cd local-bridge && pytest -q tests/test_phase37.py
+      - run: cd local-bridge && pytest -q tests/test_phase38.py
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: cd browser-extension && node --test tests/

@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "build": "2026-08-22T09:55:24Z",
+  "commit": "unspecified",
+  "files": [
+    {
+      "path": "manifest.json",
+      "size": 800,
+      "sha256": "1c97a868e8b90e584439a3e4082a69320840c2e43d6e85bc4eec66fbd4b66217"
+    },
+    {
+      "path": "content/content.js",
+      "size": 159218,
+      "sha256": "a5f116eb14af7c39e7ef9fa6e84f9e39cb15a0ed2d891bb41ce6d5f4a868a880"
+    },
+    {
+      "path": "background/service-worker.js",
+      "size": 965,
+      "sha256": "b0fbf8b1affa75a994c1457f3046d70de4afcd8cce0f084eff26ce677f442126"
+    }
+  ],
+  "fileCount": 3,
+  "totalSize": 160983
+}

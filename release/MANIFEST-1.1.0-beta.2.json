@@ -1,0 +1,26 @@
+{
+  "version": "1.1.0-beta.2",
+  "line": "v1.1.0-dev",
+  "baseline": "v1.0.0 (GA, frozen)",
+  "build": "2026-08-23T04:01:01Z",
+  "commit": "unspecified",
+  "files": [
+    {
+      "path": "manifest.json",
+      "size": 804,
+      "sha256": "ad58fcda997c6f721ff82f9817f052cf3774ce4293360b2410692fd08b334035"
+    },
+    {
+      "path": "content/content.js",
+      "size": 219838,
+      "sha256": "03b6fbe03aa2d7c489ff0ed6773b3eb56d88e0c5af81882476eee3690d824890"
+    },
+    {
+      "path": "background/service-worker.js",
+      "size": 965,
+      "sha256": "b0fbf8b1affa75a994c1457f3046d70de4afcd8cce0f084eff26ce677f442126"
+    }
+  ],
+  "fileCount": 3,
+  "totalSize": 221607
+}

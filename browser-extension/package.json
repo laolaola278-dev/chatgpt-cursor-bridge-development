@@ -1,0 +1,14 @@
+{
+  "name": "chatgpt-cursor-bridge-extension",
+  "version": "1.1.0-dev",
+  "private": true,
+  "description": "Chrome/Edge MV3 extension bridging ChatGPT to the local ChatGPT Cursor Bridge service. Open Beta RC.",
+  "scripts": {
+    "test": "node --test tests/",
+    "release": "bash ../release/build-release.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laolaola278-dev/chatgpt-cursor-bridge.git"
+  }
+}

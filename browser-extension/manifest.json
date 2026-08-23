@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Cursor Bridge",
+  "version": "1.1.0",
+  "version_name": "1.1.0-dev",
+  "description": "捕获 ChatGPT 页面输出中的 <action> 指令，送入本地 Bridge 的审批流水线。写操作永远先等待人工批准。",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": [
+        "src/action-parser.js",
+        "src/injected-ui.js",
+        "src/assistant/conversation.js",
+        "src/assistant/composer.js",
+        "src/assistant/persistence.js",
+        "src/assistant/streaming.js",
+        "src/assistant/search.js",
+        "src/assistant/organize.js",
+        "src/assistant/exporter.js",
+        "src/assistant/codeblock.js",
+        "src/assistant/palette.js",
+        "src/assistant/theme.js",
+        "src/assistant/storage-admin.js",
+        "src/assistant/images.js",
+        "src/assistant/first-run.js",
+        "src/assistant/feedback.js",
+        "src/assistant/diagnostics.js",
+        "src/assistant/a11y.js",
+        "src/assistant/recovery.js",
+        "src/assistant/privacy.js",
+        "src/assistant/migrate.js",
+        "src/assistant/errors.js",
+        "src/assistant/system-status.js",
+        "src/assistant/startup.js",
+        "src/assistant/approval-state.js",
+        "src/usage/local-usage.js",
+        "src/usage/observability.js",
+        "src/assistant/presets.js",
+        "src/assistant/image-context.js",
+        "src/assistant/file-context.js",
+        "src/assistant/conversation-workspace.js",
+        "src/assistant/advanced-search.js",
+        "src/assistant/composer-undo.js",
+        "src/assistant/prompt-library.js",
+        "src/assistant/model-registry.js",
+        "src/assistant/context-chips.js",
+        "src/assistant/export-formats.js",
+        "src/assistant/a11y-live.js",
+        "src/usage/usage-dashboard.js",
+        "src/assistant/beta-panel.js",
+        "src/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
