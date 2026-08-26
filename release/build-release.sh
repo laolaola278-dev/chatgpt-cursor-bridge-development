@@ -21,7 +21,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 EXT="$ROOT/browser-extension"
 DIST="$ROOT/release"
 STAGE="$DIST/.stage"
-DEV_VERSION="1.1.0-beta.2"
+DEV_VERSION="1.1.0-beta.3"
 ZIP_DEV="$DIST/AI-Assistant-v${DEV_VERSION}.zip"
 MANIFEST="$DIST/MANIFEST-${DEV_VERSION}.json"
 

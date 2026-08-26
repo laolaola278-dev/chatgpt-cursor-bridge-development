@@ -113,7 +113,7 @@ def test_memory_untouched(client: TestClient, tmp_path: Path) -> None:
 def test_ga_freeze_and_dev_line_in_release_pipeline() -> None:
     sh = (ROOT / "release" / "build-release.sh").read_text(encoding="utf-8")
     assert "GA FREEZE" in sh, "发布脚本必须声明 GA 冻结"
-    assert 'DEV_VERSION="1.1.0-beta.2"' in sh, "dev 线产物版本（Phase 46 推进至 beta.2）"
+    assert 'DEV_VERSION="1.1.0-beta.3"' in sh, "dev 线产物版本（Phase 46 推进至 beta.2）"
     assert "AI-Assistant-v1.0.0.zip" not in sh, "脚本不得引用/覆盖 v1.0.0 GA 产物"
     assert "AI-Assistant-extension.zip" not in sh, "dev 线不得覆盖 GA 时代的兼容命名产物"
     for guard in ("set -euo pipefail", "node --test tests/", "sk-", "unzip -l", "sha256"):

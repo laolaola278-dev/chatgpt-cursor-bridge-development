@@ -4,7 +4,7 @@
 > 面向 ChatGPT 网页版的本地工程桥接：所有写操作先进入人工审批队列，
 > 等待批准后才由受控执行器落盘——AI 永远无法绕过你的确认。
 
-![status](https://img.shields.io/badge/v1.0.0-GA%20%E5%B7%B2%E5%8F%91%E5%B8%83-2ea44f) ![status](https://img.shields.io/badge/v1.1.0--beta.2-BETA%20READY-blue) ![edge](https://img.shields.io/badge/Edge-DEFERRED-lightgrey)
+![status](https://img.shields.io/badge/v1.0.0-GA%20%E5%B7%B2%E5%8F%91%E5%B8%83-2ea44f) ![status](https://img.shields.io/badge/v1.1.0--beta.3-BETA%20READY-blue) ![edge](https://img.shields.io/badge/Edge-DEFERRED-lightgrey)
 
 ---
 
@@ -44,7 +44,7 @@
 
 ## 🚀 快速开始
 
-1. 从 [Releases](../../releases) 下载 `AI-Assistant-v1.1.0-beta.2.zip`（校验同目录 `MANIFEST-*.json` 的 sha256）并解压
+1. 从 [Releases](../../releases) 下载 `AI-Assistant-v1.1.0-beta.3.zip`（校验同目录 `MANIFEST-*.json` 的 sha256）并解压
 2. `chrome://extensions/` → 开发者模式 → **加载已解压的扩展程序** → 选择解压目录
 3. 启动本地服务：
 
@@ -64,7 +64,7 @@
 | 版本 | 状态 | 说明 |
 | --- | --- | --- |
 | **v1.0.0** | ✅ GA 已发布（冻结） | 正式版基线 |
-| **v1.1.0-beta.2** | 🧪 BETA READY | 新增 Beta Panel / 高级搜索 / Workspace / Model Registry 等；Chrome E2E 全绿 |
+| **v1.1.0-beta.3** | 🧪 BETA READY | 新增 Beta Panel / 高级搜索 / Workspace / Model Registry 等；Chrome E2E 全绿 |
 | Edge | ⚠️ DEFERRED | 从未验证，后续补测（checklist 见 docs） |
 
 质量证据：后端 **196** 测试 · 扩展 **228** 测试全绿 · Release Pipeline 8 步门禁 · ZIP 白名单 3 文件 + sha256 清单。

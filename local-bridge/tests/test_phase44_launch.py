@@ -69,7 +69,7 @@ def test_version_consistency_across_manifest_package_and_build_script() -> None:
     assert manifest["version"] == "1.1.0"
     assert manifest["version_name"] == "1.1.0-dev", "v1.1.0 GA 前 version_name 不得转正"
     assert pkg["version"] == "1.1.0-dev"
-    assert 'DEV_VERSION="1.1.0-beta.2"' in sh  # Phase 46：dev 线推进至 beta.2（一致性不变量不变）
+    assert 'DEV_VERSION="1.1.0-beta.3"' in sh  # Phase 46：dev 线推进至 beta.2（一致性不变量不变）
     assert 'ZIP_DEV="$DIST/AI-Assistant-v${DEV_VERSION}.zip"' in sh
     assert "AI-Assistant-v1.0.0.zip" not in sh, "dev 线脚本不得触碰 v1.0.0 GA 产物"
 

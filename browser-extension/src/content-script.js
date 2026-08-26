@@ -110,6 +110,38 @@
     };
   }
 
+  /** Phase 47 · file.read：读自动化（Level_0），不产生审批、不自动发送。 */
+  function handleReadAction(action, hostNode) {
+    const target = String(action.target || "");
+    const card = CCB.createFileReadCard(action, {
+      onFill: (formattedText) => fillComposer(formattedText),
+    });
+    hostNode.appendChild(card.root);
+
+    if (CCB.isUnsafeReadPath(target)) {
+      card.setFailed("Unsafe path rejected.");
+      return;
+    }
+
+    bridge("GET", "/file/read?path=" + encodeURIComponent(target)).then((res) => {
+      const data = res && res.ok ? res.data : null;
+      if (data && typeof data.content === "string") {
+        card.setContent(data.content, { truncated: data.truncated, size: data.size });
+      } else {
+        card.setFailed(CCB.formatReadError(res && res.data));
+      }
+    });
+  }
+
+  /** Phase 47 · 把文本填入 ChatGPT composer；只填充，绝不触发发送。 */
+  function fillComposer(text) {
+    const ta = document.querySelector("#prompt-textarea");
+    if (!ta) return false;
+    ta.value = text;
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
   function scan() {
     const nodes = document.querySelectorAll('[data-message-author-role="assistant"]');
     nodes.forEach((node) => {
@@ -121,6 +153,10 @@
       if (!actions.length) return;
 
       actions.forEach((action) => {
+        if (action.type === "file.read") {
+          handleReadAction(action, node);
+          return;
+        }
         // 点击发生在审批流登记之后，这里惰性读取 card 上的回调
         const card = CCB.createActionCard(action, {
           onApprove: () => {

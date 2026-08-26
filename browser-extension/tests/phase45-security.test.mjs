@@ -107,6 +107,6 @@ test("Task 11：发布脚本覆盖全部新模块且 GA 产物受保护", () => 
     assert.ok(sh.includes("src/" + rel), "打包脚本必须包含 " + rel);
   }
   assert.ok(sh.includes("GA FREEZE"), "GA 冻结声明必须存在");
-  assert.ok(sh.includes("1.1.0-beta.2"), "dev 线产物版本（Phase 46 推进至 beta.2）");
+  assert.ok(sh.includes("1.1.0-beta.3"), "dev 线产物版本（Phase 46 推进至 beta.2）");
   assert.ok(!sh.includes("AI-Assistant-v1.0.0.zip"), "脚本不得触碰 v1.0.0 GA 产物");
 });

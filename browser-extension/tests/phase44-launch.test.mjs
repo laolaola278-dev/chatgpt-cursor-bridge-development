@@ -53,7 +53,7 @@ test("manifest / package / build script 版本三处一致（GA 后进入 v1.1.0
   assert.equal(manifest.version, "1.1.0");
   assert.equal(manifest.version_name, "1.1.0-dev", "v1.1.0 GA 前 version_name 不得转正");
   assert.equal(pkg.version, "1.1.0-dev");
-  assert.ok(sh.includes('DEV_VERSION="1.1.0-beta.2"')); // Phase 46：dev 线推进至 beta.2
+  assert.ok(sh.includes('DEV_VERSION="1.1.0-beta.3"')); // Phase 46：dev 线推进至 beta.2
   assert.ok(!sh.includes("AI-Assistant-v1.0.0.zip"), "dev 线脚本不得触碰 GA 产物");
 });
 
